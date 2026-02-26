@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Figma Prototype Preview</title>
+    <style>
+        body { margin: 0; background: #1a1a1a; display: flex; justify-content: center; }
+        #prototype-container { position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        img { display: block; max-width: 100%; height: auto; }
+        .hotspot { position: absolute; cursor: pointer; background: rgba(99, 102, 241, 0.1); border: 2px solid rgba(99, 102, 241, 0.5); border-radius: 4px; transition: background 0.2s; }
+        .hotspot:hover { background: rgba(99, 102, 241, 0.4); }
+        .nav-hint { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: white; padding: 10px 20px; border-radius: 20px; font-family: sans-serif; pointer-events: none; opacity: 0.7; z-index: 999; }
+    </style>
+</head>
+<body>
+    <div id="prototype-container">
+        <img id="prototype-img" src="home.png" alt="Prototype Screen">
+        <div id="hotspots"></div>
+    </div>
+    
+    <div class="nav-hint">Highlighted areas are clickable</div>
+    
+    <script>
+        const screens = {"home":{"image":"home.png","regions":[{"dest":"admin","x":1115,"y":56,"width":141,"height":45},{"dest":"assessment","x":593.234375,"y":401,"width":253.53125,"height":58}]},"assessment":{"image":"assessment.png","regions":[{"dest":"assessment","x":984.1875,"y":662,"width":102.8125,"height":42},{"dest":"results","x":0,"y":0,"width":250,"height":100}]},"results":{"image":"results.png","regions":[{"dest":"home","x":634.59375,"y":805.421875,"width":170.8125,"height":45}]},"admin":{"image":"dashboard.png","regions":[]}};
+        
+        function navigate(screenId) {
+            if (!screens[screenId]) return;
+            const screen = screens[screenId];
+            document.getElementById('prototype-img').src = screen.image;
+            
+            const hotspotsContainer = document.getElementById('hotspots');
+            hotspotsContainer.innerHTML = '';
+            
+            screen.regions.forEach(r => {
+                const div = document.createElement('div');
+                div.className = 'hotspot';
+                div.style.left = r.x + 'px';
+                div.style.top = r.y + 'px';
+                div.style.width = r.width + 'px';
+                div.style.height = r.height + 'px';
+                div.onclick = () => navigate(r.dest);
+                div.title = 'Go to ' + r.dest;
+                hotspotsContainer.appendChild(div);
+            });
+            window.scrollTo(0,0);
+        }
+        
+        // Start
+        navigate('home');
+    </script>
+</body>
+</html>
